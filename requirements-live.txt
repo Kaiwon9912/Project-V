@@ -1,0 +1,2 @@
+# Optional TikTok LIVE comment listener; install in the project's env.
+TikTokLive==7.0.1

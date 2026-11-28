@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Phòng điều khiển • AI VTuber</title>
+<link rel="stylesheet" href="/control.css">
+</head>
+<body>
+<header class="bar">
+ <div class="bar-status"><span id="dot" class="dot"></span><div><strong id="statusText">Đang kết nối ứng dụng…</strong><small id="statusDetail"></small></div></div>
+ <div class="bar-chips">
+  <span class="chip" id="modeChip" title="Chế độ hiện tại">—</span>
+  <span class="chip" id="liveTime" title="Thời lượng live">00:00</span>
+  <div class="silence" title="Thời gian im lặng kể từ câu nói gần nhất"><span>Im lặng</span><b id="silenceValue">0,0 s</b><div class="meter"><i id="silenceBar"></i></div></div>
+ </div>
+ <div class="bar-actions">
+  <button id="pauseBtn" title="Space">Tạm dừng AI</button>
+  <button id="muteBtn" title="M">Tắt tiếng</button>
+  <button id="stopBtn" class="warn" title="Esc">Dừng lời</button>
+  <button id="brbBtn">Tạm nghỉ</button>
+  <button id="endBtn">Kết thúc</button>
+  <button id="panicBtn" class="danger" title="Tắt tiếng, tạm nghỉ, xóa hàng đợi">Khẩn cấp</button>
+ </div>
+</header>
+<nav class="tabs" role="tablist" aria-label="Phòng điều khiển">
+ <button role="tab" data-tab="live" aria-selected="true">Trực tiếp</button>
+ <button role="tab" data-tab="show">Chương trình</button>
+ <button role="tab" data-tab="character">Nhân vật</button>
+ <button role="tab" data-tab="voice">Giọng nói</button>
+ <button role="tab" data-tab="ai">AI và tính cách</button>
+ <button role="tab" data-tab="interaction">Tương tác</button>
+ <button role="tab" data-tab="memory">Bộ nhớ</button>
+ <button role="tab" data-tab="gifts">Quà tặng</button>
+ <button role="tab" data-tab="connect">Kết nối</button>
+ <button role="tab" data-tab="data">Dữ liệu</button>
+</nav>
+<p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+
+<main>
+<section data-panel="live" class="panel live-grid">
+ <div class="card col">
+  <header><h2>Bình luận và hàng đợi</h2><span id="queueInfo" class="muted"></span></header>
+  <ol id="comments" class="feed"></ol>
+ </div>
+ <div class="card col">
+  <header><h2>Đang nói và sắp nói</h2><span id="tierInfo" class="muted"></span></header>
+  <div class="now"><small class="label">ĐANG NÓI</small><p id="nowText" class="big">—</p><small id="nowMeta" class="muted"></small></div>
+  <div class="now"><small class="label">LƯỢT CHỦ ĐỘNG KẾ TIẾP</small><p id="nextText">—</p></div>
+  <div class="now"><small class="label">CÂU AI VỪA HỎI</small><p id="openQuestion" class="muted">—</p></div>
+  <div class="now" id="segmentBox" hidden><small class="label">TIẾT MỤC ĐANG CHẠY</small><p id="segmentText"></p></div>
+  <div class="now" id="alertBox" hidden><small class="label danger-text">CẦN CHÚ Ý</small><ul id="alerts" class="plain"></ul></div>
+  <h3>Nhật ký chọn lượt</h3>
+  <ol id="decisions" class="log"></ol>
+ </div>
+ <div class="card col">
+  <header><h2>Điều khiển nhanh</h2></header>
+  <form id="topicForm" class="row"><input id="topicInput" maxlength="100" placeholder="Chủ đề mới (T)" autocomplete="off"><button>Đặt chủ đề</button></form>
+  <p class="muted small">Chủ đề hiện tại: <span id="topicNow">—</span></p>
+  <form id="sayForm" class="stack"><textarea id="sayInput" maxlength="300" rows="3" placeholder="Nói thay: gõ một ý, AI nói lại bằng giọng nhân vật"></textarea><button>Gửi cho AI nói</button></form>
+  <h3>Tiết mục ngay</h3>
+  <div class="grid2">
+   <button data-segment="quiz">Đố vui</button><button data-segment="this_or_that">Bình chọn 1/2</button>
+   <button data-segment="story">Kể chuyện</button><button data-segment="room_question">Hỏi cả phòng</button>
+   <button data-segment="persona_bit">Chuyện của nhân vật</button><button id="backBtn">Quay lại sau nghỉ</button>
+   <button data-segment="topic_open">Mở chuyện theo chủ đề</button><button data-segment="topic_continue">Nói tiếp chủ đề</button>
+   <button data-segment="topic_question">Hỏi về chủ đề</button>
+  </div>
+  <h3>Sức khỏe</h3>
+  <dl id="health" class="stats"></dl>
+ </div>
+</section>
+
+<section data-panel="memory" class="panel" hidden>
+ <div class="card wide">
+  <header><h2>Trạng thái bộ nhớ</h2><button id="memoryRefresh" class="ghost">Làm mới</button><button id="memoryReindex" class="ghost">Tính vector còn thiếu</button></header>
+  <p id="memoryStatus" class="muted">Mở tab để tải bộ nhớ dài hạn.</p>
+  <p id="consolidationStatus" class="muted small"></p>
+ </div>
+ <div class="card wide">
+  <header><h2>Các phiên LIVE</h2><span class="muted small">Mỗi lần bấm Kết nối là một phiên</span><button id="sessionsRefresh" class="ghost">Làm mới</button></header>
+  <p id="sessionsInfo" class="muted small">Mở tab để tải danh sách phiên.</p>
+  <ul id="sessionList" class="session-list"></ul>
+  <p class="muted small">Xóa một phiên là xóa mọi thứ AI giữ lại từ phiên đó: cặp hỏi–đáp, lời đã nói và ghi chú ngắn hạn (cả bản trên đĩa), mục dài hạn rút ra từ phiên, sự kiện và điều đã biết về người xem trong phiên, các lượt trong nhật ký phản hồi. Phiên nối lại trong 2 giờ dùng chung một bản tóm tắt dài hạn với phiên trước nó.</p>
+ </div>
+ <div class="card wide">
+  <header><h2>Chat riêng · AI nhớ gì về bạn</h2><span id="chatInfo" class="muted small"></span></header>
+  <ul id="chatMemList" class="mem-list"></ul>
+  <p class="muted small">Thêm hoặc sửa trong cửa sổ <button class="link" data-dialog="interaction">Tương tác và bộ nhớ</button>. Lịch sử chat riêng xóa theo khoảng thời gian trong Ngữ cảnh và lịch sử.</p>
+ </div>
+ <div class="card">
+  <header><h2>Câu AI đã hỏi</h2><span class="muted small">Không hỏi lại trong thời gian cấm</span></header>
+  <ul id="askedList" class="mem-list"></ul>
+ </div>
+ <div class="card">
+  <header><h2>Cảm thán và câu mở</h2><span id="phraseRule" class="muted small"></span></header>
+  <ul id="phraseList" class="mem-list"></ul>
+ </div>
+ <div class="card">
+  <header><h2>Chủ đề</h2><span class="muted small">Số lần nhắc trong 10 lời gần nhất</span></header>
+  <ul id="topicList" class="mem-list"></ul>
+ </div>
+ <div class="card">
+  <header><h2>Ghi chú buổi</h2><span id="notesInfo" class="muted small"></span></header>
+  <ul id="noteList" class="mem-list"></ul>
+ </div>
+ <div class="card wide">
+  <header><h2>Bộ nhớ ngắn hạn</h2><span class="muted small">Chỉ các cặp bình luận và lời đáp đã phát thành tiếng</span><button id="clearMemory" class="ghost">Xóa toàn bộ ngắn hạn</button></header>
+  <ol id="memory" class="memory"></ol>
+ </div>
+ <div class="card wide">
+  <header><h2>Bộ nhớ dài hạn</h2><span id="longCount" class="muted small"></span></header>
+  <form id="longFilter" class="row" role="search">
+   <input id="longSearch" type="search" maxlength="100" placeholder="Tìm trong bộ nhớ dài hạn (gõ không dấu cũng được)" autocomplete="off" aria-label="Tìm trong bộ nhớ dài hạn">
+   <select id="longScope" aria-label="Lọc theo phạm vi">
+    <option value="">Tất cả</option><option value="self">Nhân vật</option><option value="room">Phòng</option>
+    <option value="episode">Buổi live</option><option value="latest">Mới từ buổi gần nhất</option><option value="pending" hidden>Chờ duyệt</option>
+   </select>
+  </form>
+  <ul id="longList" class="long-list"></ul>
+  <div class="row"><button id="longMore" hidden>Tải thêm</button></div>
+  <div class="row">
+   <label class="toggle inline"><input id="longSelectAll" type="checkbox"><span>Chọn cả trang</span></label>
+   <button id="longApproveSelected" disabled hidden>Duyệt mục đã chọn</button>
+   <button id="longDeleteSelected" disabled>Xóa mục đã chọn</button>
+  </div>
+  <form id="longAdd" class="row">
+   <select id="addScope" aria-label="Phạm vi mục mới"><option value="self">Nhân vật</option><option value="room">Phòng</option></select>
+   <select id="addKind" aria-label="Loại mục mới"><option value="fact">Dữ kiện</option><option value="preference">Sở thích</option><option value="joke">Trò đùa</option><option value="promise">Lời hứa</option></select>
+   <input id="addText" maxlength="200" placeholder="Thêm tay: điều nhân vật biết về mình hoặc về phòng" autocomplete="off" aria-label="Nội dung mục mới">
+   <button class="primary">Thêm</button>
+  </form>
+  <p class="muted small">Mục thêm tay được ghim: không bị dọn và không bị buổi live sau ghi đè.</p>
+  <h3>Xóa và xuất</h3>
+  <div class="row">
+   <select id="clearScope" aria-label="Phạm vi cần xóa"><option value="self">Nhân vật</option><option value="room">Phòng</option><option value="episode">Buổi live</option></select>
+   <button id="clearScopeBtn" class="warn">Xóa theo phạm vi</button>
+   <button id="exportMemory">Xuất JSON</button>
+   <button id="clearLong" class="danger">Xóa toàn bộ dài hạn</button>
+   <button id="clearLog" class="warn">Xóa nhật ký phản hồi</button>
+  </div>
+  <p class="muted small">Xóa là xóa thật: hàng, chỉ mục tìm kiếm và trang trống trong tệp. Nhật ký phản hồi (<code>data/telemetry/responses.jsonl</code>) vẫn còn lời của các lượt cũ cho tới khi bạn xóa nó.</p>
+ </div>
+ <div class="card"><header><h2>Bộ nhớ dài hạn</h2><span class="muted small">Áp dụng ngay</span></header>
+  <label class="toggle"><span>Dùng bộ nhớ dài hạn khi live <small class="muted">· tắt thì vẫn xem và xóa được</small></span><input type="checkbox" data-setting="long_memory"></label>
+  <label class="num"><span>Lưu điều mới sau buổi</span><select data-setting="review_mode"><option value="auto">Tự lưu</option><option value="review">Chờ duyệt</option></select></label>
+  <label class="num"><span>Số điều nhắc mỗi lượt <small>0 = không nhắc</small></span><input type="number" min="0" max="3" step="1" data-setting="recall_per_turn"></label>
+  <label class="num"><span>Giữ mục không dùng <small>ngày, mục ghim giữ mãi</small></span><input type="number" min="7" max="365" step="1" data-setting="retention_days"></label>
+  <label class="num"><span>Số mục tối đa</span><input type="number" min="50" max="5000" step="10" data-setting="max_items"></label>
+ </div>
+ <div class="card"><header><h2>Tìm theo nghĩa</h2><span class="muted small">Áp dụng ngay</span></header>
+  <label class="toggle"><span>Tìm theo nghĩa (embedding)</span><input type="checkbox" data-setting="embedding"></label>
+  <label>Model embedding trong Ollama <small class="muted">Đổi model thì chạy lại <code>tools/calibrate_embedding.py</code></small><input data-setting="embed_model" maxlength="80" spellcheck="false" autocomplete="off"></label>
+  <label class="num"><span>Hạn chờ vector <small>ms, quá hạn chỉ tìm theo từ khóa</small></span><input type="number" min="50" max="1000" step="10" data-setting="embed_deadline_ms"></label>
+ </div>
+ <div class="card"><header><h2>Chống lặp</h2><span class="muted small">Áp dụng ngay</span></header>
+  <label class="num"><span>Không hỏi lại trong <small>phút</small></span><input type="number" min="5" max="120" step="1" data-setting="question_cooldown_min"></label>
+  <label class="num"><span>Một cảm thán tối đa <small>lần trong 10 lời</small></span><input type="number" min="1" max="5" step="1" data-setting="phrase_limit"></label>
+  <label class="num"><span>Một chủ đề tối đa <small>lời trong 6 lời gần nhất</small></span><input type="number" min="2" max="6" step="1" data-setting="topic_limit"></label>
+  <label class="num"><span>Chủ đề nghỉ <small>phút sau khi nhắc quá nhiều</small></span><input type="number" min="1" max="30" step="1" data-setting="topic_rest_min"></label>
+ </div>
+ <div class="card wide danger-zone">
+  <header><h2>Reset toàn bộ bộ nhớ</h2></header>
+  <p class="muted small">Xóa hết: bộ nhớ ngắn hạn và dài hạn, mọi phiên LIVE, sự kiện và hồ sơ người xem, nhật ký phản hồi, lịch sử chat riêng và các điều "AI nhớ gì về bạn". Giữ lại cài đặt, nhân vật, giọng, quà tặng và danh sách người xem đã từ chối ghi nhớ. Không xóa track log (<code>data/track-log.sqlite3</code>, bản ghi mọi câu AI đã nói; AI không đọc lại nó): muốn xóa thì tắt app rồi xóa tệp đó. Cần ngắt kết nối trước. Không khôi phục được.</p>
+  <div class="row"><button id="resetMemory" class="danger">Reset toàn bộ bộ nhớ…</button></div>
+ </div>
+</section>
+
+<section data-panel="show" class="panel" hidden>
+ <div class="card" id="musicCard">
+  <header><h2>🎵 Nhạc nền</h2><span id="musicState" class="muted small" role="status">—</span></header>
+  <label class="toggle"><span>Phát nhạc nền</span><input type="checkbox" id="musicEnabled"></label>
+  <label>Tệp nhạc <small class="muted">MP3, WAV, OGG hoặc FLAC · tối đa 100 MB</small><input type="file" id="musicFile" accept=".mp3,.wav,.ogg,.flac,audio/*"></label>
+  <div class="row"><span id="musicName" class="muted small">Chưa có tệp</span><button id="musicClear" class="ghost" hidden>Xóa tệp</button></div>
+  <label class="toggle"><span>Tự lặp lại (auto loop)</span><input type="checkbox" id="musicLoop"></label>
+  <label class="num"><span>Âm lượng <small id="musicVolumeText">30%</small></span><input type="range" id="musicVolume" min="0" max="100" step="1"></label>
+  <label class="toggle"><span>Tạm tắt khi có quà bài hát <small class="muted">· 4 ô quà VIP; mở lại sau khi phát xong MP3 và động tác</small></span><input type="checkbox" id="musicPause"></label>
+  <p class="muted small">Nhạc phát trên cùng loa với giọng AI. Đổi âm lượng có hiệu lực ngay.</p>
+ </div>
+ <div class="card">
+  <header><h2>Trò chơi 2048</h2></header>
+  <div class="row"><button id="gameStart">Bắt đầu</button><button id="gameStop">Kết thúc</button><button id="gameVote">Mở bình chọn</button></div>
+  <p id="gameStatus" class="muted"></p>
+  <div id="gameBoard" class="board" hidden></div>
+  <div id="gameMoves" class="row"></div>
+ </div>
+ <div class="card">
+  <header><h2>Nội dung soạn sẵn</h2></header>
+  <p class="muted">Câu đệm, chủ đề, câu đố, bình chọn, truyện, dữ kiện nhân vật và câu né chủ đề nhạy cảm nằm trong <code>data/live-content/*.json</code>. Sửa file rồi bấm tải lại.</p>
+  <button id="reloadContent">Tải lại nội dung</button>
+  <p id="contentErrors" class="danger-text small"></p>
+ </div>
+ <div class="card">
+  <header><h2>Giả lập bình luận</h2></header>
+  <p class="muted">Chạy kịch bản không cần TikTok. Giả lập đi qua cùng bộ điều phối với live thật.</p>
+  <button id="openSimulator">Mở giả lập ↗</button>
+ </div>
+</section>
+
+<section data-panel="character" class="panel" hidden>
+ <div class="card"><header><h2>Nhân vật 3D</h2></header>
+  <p class="muted">Model VRM, góc nhìn, chuyển động idle, khẩu hình và giao diện chỉnh trong Avatar Studio.</p>
+  <div class="row"><button data-dialog="studio">Mở Avatar Studio ↗</button><button data-dialog="actions">Hành động AI → VRMA</button></div>
+ </div>
+</section>
+
+<section data-panel="voice" class="panel" hidden>
+ <div class="card"><header><h2>Giọng nói</h2></header>
+  <p class="muted">Nhà cung cấp, voice pack, tham số tổng hợp và nghe thử mở trong cửa sổ ứng dụng.</p>
+  <button data-dialog="voice">Mở cài đặt giọng nói</button>
+ </div>
+</section>
+
+<section data-panel="ai" class="panel" hidden>
+ <div class="card"><header><h2>AI và tính cách</h2></header>
+  <label>Tên nhân vật <small class="muted">Áp dụng ngay</small><input id="characterName" maxlength="40" data-setting="character_name"></label>
+  <p class="muted">Model, vai trò và phong cách trò chuyện mở trong cửa sổ ứng dụng.</p>
+  <button data-dialog="chat">Mở vai trò và model</button>
+ </div>
+ <div class="card"><header><h2>Model quyết định (d3)</h2><span class="muted small">Áp dụng ngay</span></header>
+  <label class="toggle"><span>Dùng model quyết định <small class="muted">· chọn động tác theo lời nói, lọc spam và chấm bình luận</small></span><input type="checkbox" data-setting="decider"></label>
+  <label>Model trong Ollama<input data-setting="decider_model" maxlength="80" spellcheck="false" autocomplete="off"></label>
+  <p id="brainStatus" class="muted small" role="status">—</p>
+  <p class="muted small">Tắt để giảm tải máy: model được gỡ khỏi bộ nhớ GPU/RAM (khoảng 6 GB). Khi tắt, động tác chọn theo từ khóa trong lời nói (chào → vẫy tay, ngạc nhiên → bất ngờ…) và cảm xúc; bình luận chỉ có icon, số, ký tự lặp hay xin follow vẫn bị bỏ, câu hỏi và câu gọi tên nhân vật được ưu tiên. Bật lại thì model nạp ở nền khoảng 20 giây, trong lúc đó vẫn dùng quy tắc.</p>
+ </div>
+</section>
+
+<section data-panel="interaction" class="panel" hidden>
+ <div class="card"><header><h2>Trả lời bình luận</h2><span class="muted small">Áp dụng ngay</span></header>
+  <label class="toggle"><span>AI tự trả lời bình luận mới</span><input type="checkbox" data-setting="auto_reply"></label>
+  <label class="toggle"><span>Cho phép nhắc ngắn ý bình luận khi cần</span><input type="checkbox" data-setting="read_comment"></label>
+  <label class="toggle"><span>Ưu tiên chủ đề và cân bằng lượt <small class="muted">· cần ngắt kết nối để đổi</small></span><input type="checkbox" data-setting="director"></label>
+  <label class="toggle"><span>Cảm ơn follow, chia sẻ, mốc tim</span><input type="checkbox" data-setting="thank_social"></label>
+  <label class="toggle"><span>Chào người mới vào (gom theo nhóm)</span><input type="checkbox" data-setting="greet_joins"></label>
+  <label class="num"><span>Khoảng cách giữa hai lời chào <small>giây · giữa hai lần chào là lời chủ động, kể chuyện</small></span><input type="number" min="20" max="900" step="10" data-setting="join_gap"></label>
+  <p class="muted small">Mỗi người chỉ được chào một lần trong 30 phút (ra vào lại không chào lại). Người vào mà chưa tới lượt chào sẽ được gom vào lần chào sau hoặc lời chào chung của lời chủ động. Đang kể chuyện thì lời chào dẫn về câu chuyện.</p>
+ </div>
+ <div class="card"><header><h2>Chủ động khi phòng yên</h2><span class="muted small">Áp dụng ngay</span></header>
+  <label class="toggle"><span>Chủ động nói khi không có bình luận</span><input type="checkbox" data-setting="proactive_live"></label>
+  <label>Chủ đề buổi live <small class="muted">· khi không có bình luận, AI tự mở đầu một câu chuyện theo chủ đề rồi nói tiếp chuyện đó (thỉnh thoảng hỏi mọi người) cho tới khi có bình luận mới; trả lời xong lại kể tiếp. Để trống thì nói chuyện tự do</small><input data-setting="live_topic" maxlength="120" placeholder="vd: game kinh dị, ẩm thực Hà Nội, chuyện đi học"></label>
+  <label class="num"><span>Nghỉ trước khi kể tiếp chủ đề <small>giây im lặng giữa hai đoạn chuyện theo chủ đề</small></span><input type="number" min="0" max="120" step="1" data-setting="topic_gap"></label>
+  <label class="num"><span>Bắt đầu nói sau <small>giây im lặng</small></span><input type="number" min="2" max="30" step="0.5" data-setting="silence_after"></label>
+  <label class="num"><span>Im lặng tối đa <small>giây, câu đệm che phần còn lại</small></span><input type="number" min="4" max="60" step="0.5" data-setting="max_silence"></label>
+  <label class="num"><span>Hạn chờ model <small>giây, quá hạn dùng câu dự phòng</small></span><input type="number" min="3" max="20" step="0.5" data-setting="llm_deadline"></label>
+  <label class="num"><span>Bộ nhớ ngắn hạn <small>số cặp hỏi–đáp gần nhất</small></span><input type="number" min="1" max="8" step="1" data-setting="memory_pairs"></label>
+  <button id="saveSettings" class="primary">Lưu</button>
+  <p class="muted small">Chủ động khi trò chuyện riêng (không live) chỉnh trong <button class="link" data-dialog="interaction">Tương tác và bộ nhớ</button>.</p>
+ </div>
+</section>
+
+<section data-panel="gifts" class="panel" hidden>
+ <div class="card"><header><h2>Quà tặng</h2></header>
+  <p class="muted">Ánh xạ Gift ID sang lời cảm ơn, biểu cảm và VRMA. AI không bao giờ kêu gọi tặng quà.</p>
+  <button id="openGifts">Mở cài đặt quà ↗</button>
+ </div>
+</section>
+
+<section data-panel="connect" class="panel" hidden>
+ <div class="card"><header><h2>TikTok LIVE</h2></header>
+  <label>Tài khoản đang LIVE<input id="username" data-setting="username" placeholder="@ten_tiktok" maxlength="25" autocomplete="off" spellcheck="false"></label>
+  <div class="row"><button id="connectBtn" class="primary">Kết nối</button><button id="disconnectBtn">Ngắt kết nối</button><button id="clearQueue">Xóa hàng đợi</button></div>
+  <p id="connectStatus" class="muted"></p>
+ </div>
+ <div class="card"><header><h2>Sân khấu</h2></header>
+  <p class="muted">Cửa sổ chỉ có nhân vật và lớp hiển thị cho người xem. Thêm cửa sổ này vào LIVE Studio hoặc OBS.</p>
+  <div class="row"><button data-dialog="stage">Mở sân khấu ↗</button></div>
+  <label>URL sân khấu<input id="stageUrl" readonly></label>
+  <label class="toggle"><span>Hiện khung bình luận trên sân khấu</span><input type="checkbox" data-setting="show_stage_comments"></label>
+  <label>URL overlay OBS (phụ đề, 2048)<input id="overlayUrl" readonly></label>
+ </div>
+ <div class="card"><header><h2>🏆 Top Viewer</h2><span class="muted small">Áp dụng ngay</span></header>
+  <label class="toggle"><span>Hiện bảng xếp hạng trên sân khấu</span><input type="checkbox" data-setting="leaderboard"></label>
+  <label class="num"><span>Số người hiển thị</span><input type="number" min="3" max="10" step="1" data-setting="leaderboard_size"></label>
+  <label class="num"><span>Điểm mỗi xu quà tặng</span><input type="number" min="0" max="1000" step="1" data-setting="points_coin"></label>
+  <label class="num"><span>Điểm mỗi bình luận <small>tối đa 1 lần / 10 giây mỗi người</small></span><input type="number" min="0" max="100" step="1" data-setting="points_comment"></label>
+  <label class="num"><span>Điểm khi follow</span><input type="number" min="0" max="1000" step="1" data-setting="points_follow"></label>
+  <label class="num"><span>Điểm khi chia sẻ</span><input type="number" min="0" max="1000" step="1" data-setting="points_share"></label>
+  <ol id="leaderboardList" class="leaderboard-list"></ol>
+  <div class="row"><button id="leaderboardReset">Đặt lại bảng xếp hạng</button></div>
+  <p class="muted small">Tính trong một buổi LIVE: kết nối lại cùng tài khoản trong 2 giờ thì giữ điểm, sau đó bắt đầu bảng mới. Giả lập có bảng riêng (nhãn 🧪). Spam bình luận, icon, số hay tin bị chặn không được điểm.</p>
+ </div>
+ <div class="card"><header><h2>OBS và VTube Studio</h2></header>
+  <p id="outputStatus" class="muted">Chưa cấu hình</p>
+  <form id="sceneForm" class="row" hidden><select id="scene"></select><button>Chuyển cảnh</button></form>
+ </div>
+</section>
+
+<section data-panel="data" class="panel" hidden>
+ <div class="card"><header><h2>Bộ nhớ người xem</h2></header>
+  <p class="muted">Người xem bật ghi nhớ bằng <code>!memory on</code>, xóa bằng <code>!forgetme</code>.</p>
+  <button id="loadProfiles">Tải hồ sơ</button>
+  <p id="profilesStatus" class="muted"></p>
+  <ul id="profiles" class="plain"></ul>
+ </div>
+ <div class="card"><header><h2>Lịch sử và log</h2></header>
+  <div class="row"><button data-dialog="context">Ngữ cảnh và lịch sử</button><button data-dialog="logs">Mở thư mục log</button></div>
+ </div>
+</section>
+</main>
+<script type="module" src="/control.mjs"></script>
+</body>
+</html>

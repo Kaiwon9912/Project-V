@@ -1,0 +1,73 @@
+:root {
+  color-scheme: dark;
+  color: #fff;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: transparent; }
+[hidden] { display: none !important; }
+.disclosure, #overlayGame, #overlaySubtitle {
+  position: fixed;
+  border-radius: .65rem;
+  background: #101827eb;
+  color: #f6f8fc;
+}
+.disclosure {
+  top: 3vh;
+  left: 3vw;
+  padding: .5em .8em;
+  font-size: clamp(.85rem, 2vw, 1.35rem);
+  font-weight: 650;
+}
+#overlayGame {
+  top: 3vh;
+  right: 3vw;
+  width: min(60vw, 42vh, 27rem);
+  padding: clamp(.4rem, 1.5vw, 1rem);
+}
+#overlayGame header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25em .5em;
+  align-items: center;
+  font-size: clamp(.7rem, 1.5vw, 1.1rem);
+  margin-bottom: .65em;
+}
+#overlayGame strong { font-size: 1.25em; }
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(2px, .75vw, 7px);
+}
+.board span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  background: #526482;
+  border-radius: .35rem;
+  font-size: clamp(.65rem, 2.6vw, 1.8rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.board span[data-tile="0"] { background: #283346; }
+.board span[data-tile="2"], .board span[data-tile="4"] { background: #254761; }
+.board span[data-tile="8"], .board span[data-tile="16"] { background: #195d57; }
+.board span[data-tile="32"], .board span[data-tile="64"] { background: #88443b; }
+.board span[data-tile="128"], .board span[data-tile="256"] { background: #78551e; }
+.board span[data-tile="512"], .board span[data-tile="1024"], .board span[data-tile="2048"] { background: #6f408c; }
+#overlayVote { margin: .75em 0 0; font-size: clamp(.7rem, 1.5vw, 1.1rem); }
+#overlaySubtitle {
+  bottom: 5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  margin: 0;
+  padding: .5em .85em;
+  font-size: clamp(1rem, 3vw, 2rem);
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

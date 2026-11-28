@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><radialGradient id="d" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#ffcf8a"/><stop offset="1" stop-color="#c9772e"/></radialGradient></defs>
+<path fill-rule="evenodd" d="M64 14 A50 46 0 1 1 63.9 14Z M64 46 A16 14 0 1 0 64.1 46Z" fill="url(#d)" transform="translate(0 6)"/>
+<path fill-rule="evenodd" d="M64 18 C90 18 108 34 108 54 C108 60 104 62 100 60 C96 70 86 66 82 72 C76 66 70 74 64 70 C58 76 50 68 44 72 C40 66 30 70 26 60 C22 62 18 60 20 52 C22 32 40 18 64 18Z M64 50 A16 13 0 1 0 64.1 50Z" fill="#ff7eb6"/>
+<g stroke-width="4" stroke-linecap="round"><path d="M40 34 l6 -3" stroke="#fff6a8"/><path d="M58 28 l5 3" stroke="#7fe3ff"/><path d="M80 30 l6 2" stroke="#fff"/><path d="M90 46 l3 5" stroke="#7fe3ff"/><path d="M34 50 l4 4" stroke="#fff"/><path d="M76 42 l-5 3" stroke="#fff6a8"/><path d="M48 44 l-2 5" stroke="#b8ff9e"/></g></svg>

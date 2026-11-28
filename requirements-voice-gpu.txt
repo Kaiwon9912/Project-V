@@ -1,0 +1,5 @@
+# Install ZeroTTS without pulling the CPU onnxruntime dependency back in:
+# python -m pip install --no-deps zerotts==0.1.5
+onnxruntime-gpu==1.23.2
+nvidia-cufft-cu12==11.4.1.4
+nvidia-cuda-runtime-cu12==12.9.79

@@ -1,0 +1,23 @@
+/* Stage view: only what viewers see. Every control lives in control.html. */
+.stage-mode{--safe-top:13vh;--safe-bottom:20vh;--safe-right:16vw}
+.stage-mode :is(.chrome,.control-panel,.focus-handle,.stage-hints,.stage-footer,.studio-header,.quick-tools,.empty-state,.toast,#showUI){display:none!important}
+.stage-mode:not(.stage-comments) .live-overlay{display:none!important}
+.stage-mode .live-overlay button{display:none}
+.stage-mode:not(.stage-unlocked) canvas{pointer-events:none}
+.stage-mode .loading-overlay :is(small,.eyebrow,h2,p,#retryViewer){display:none}
+
+.stage-layer{position:fixed;inset:0;pointer-events:none;z-index:8;font-family:"Segoe UI",system-ui,sans-serif;color:#f4f8ff}
+.stage-badge{position:absolute;left:4vw;top:var(--safe-top);padding:5px 11px;border-radius:999px;background:#0b1424c4;border:1px solid #ffffff2a;font-size:12px;font-weight:650;letter-spacing:.6px}
+.stage-subtitle{position:absolute;left:6vw;right:var(--safe-right);bottom:var(--safe-bottom);margin:0;padding:12px 16px;border-radius:14px;background:#0b1424d9;border:1px solid #ffffff1f;font-size:clamp(15px,3.6vw,24px);line-height:1.45;font-weight:550;text-wrap:balance}
+.stage-card{position:absolute;left:4vw;top:calc(var(--safe-top) + 46px);width:min(78vw,380px);padding:12px 14px;border-radius:14px;background:#0f1b2ee6;border:1px solid #8be3cf40;box-shadow:0 10px 30px #0006}
+.stage-card h3{margin:0 0 8px;font-size:clamp(13px,3vw,17px);font-weight:650}
+.stage-card .meta{font-size:12px;color:#a9bdd8}
+.stage-bars{display:grid;gap:7px;margin-top:8px}
+.stage-bar{position:relative;display:flex;justify-content:space-between;padding:7px 10px;border-radius:9px;background:#ffffff10;overflow:hidden;font-size:13px;font-weight:600}
+.stage-bar i{position:absolute;inset:0 auto 0 0;background:#72dec955;transition:width .3s}
+.stage-bar span{position:relative}
+.stage-gift{position:absolute;right:var(--safe-right);top:calc(var(--safe-top) + 46px);max-width:60vw;padding:9px 13px;border-radius:12px;background:#3a1f43e6;border:1px solid #f5a8ff40;font-size:13px;font-weight:600}
+.stage-game{position:absolute;right:var(--safe-right);top:calc(var(--safe-top) + 100px);width:min(42vw,220px);padding:10px;border-radius:14px;background:#0f1b2ee6}
+.stage-game .board{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
+.stage-game .board span{aspect-ratio:1;display:grid;place-items:center;border-radius:6px;background:#ffffff12;font-weight:700;font-size:clamp(10px,2.4vw,15px)}
+[hidden]{display:none!important}

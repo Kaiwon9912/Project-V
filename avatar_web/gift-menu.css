@@ -1,0 +1,42 @@
+/* Avatar 3D: test gift menu (bottom right). Hidden on the settings screen, in focus mode and on the stage. */
+.gift-menu{position:fixed;right:24px;bottom:24px;z-index:7;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+body.settings-view .gift-menu,.stage-mode .gift-menu{display:none}
+.gift-menu-toggle{display:flex;align-items:center;gap:8px;height:42px;padding:8px 16px;border-radius:999px;font-weight:650;font-size:13px;color:#fff;background:linear-gradient(120deg,#c2417c,#e0773f);border:1px solid #ffb38a66;box-shadow:0 8px 24px #0005}
+.gift-menu-toggle:hover{background:linear-gradient(120deg,#d4508c,#ef874e);color:#fff;border-color:#ffd0b0}
+.gift-menu-toggle span{font-size:18px}
+.gift-menu.open .gift-menu-toggle{box-shadow:0 0 0 2px #ffd0b088,0 8px 24px #0005}
+.gift-menu-panel{width:min(420px,calc(100vw - 28px));max-height:min(78vh,640px);overflow:auto;padding:16px;border-radius:18px;background:var(--panel,#111b2bf2);color:var(--fg,#e8edf7);border:1px solid var(--edge,#ffffff1c);box-shadow:0 20px 60px #0006;backdrop-filter:blur(20px);scrollbar-width:thin}
+.gift-menu-panel[hidden]{display:none}
+.gift-menu-panel header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gift-menu-eyebrow{font-size:9px;letter-spacing:1.6px;font-weight:700;color:#ff9fc3}
+.gift-menu-panel h2{margin:5px 0 0;font-size:15px;font-weight:650;letter-spacing:-.2px}
+.gift-menu-close{width:32px;height:32px;padding:0;border-radius:8px;flex-shrink:0}
+.gift-menu-target{margin:10px 0 0;padding:7px 10px;border-radius:8px;font-size:11px;font-weight:600;background:#2a3b52;color:#cfe0f5}
+.gift-menu-target[data-tone=live]{background:#5a1d33;color:#ffd5e2}
+.gift-menu-target[data-tone=live]::before{content:"● ";color:#ff4f7e}
+.gift-menu-target[data-tone=busy]{background:#4f4020;color:#ffe3a8}
+.gift-menu-options{display:flex;align-items:flex-end;gap:10px;margin-top:10px}
+.gift-menu-options label{flex:1;margin:0;font-size:11px}
+.gift-menu-options input{display:block;width:100%;margin-top:5px;padding:8px;border-radius:7px;border:1px solid var(--edge,#ffffff1c);background:var(--input,#09132188);color:inherit;font:inherit}
+.gift-menu-count{display:flex;gap:3px;padding:3px;border:1px solid var(--edge,#ffffff16);border-radius:8px}
+.gift-menu-count button{padding:6px 9px;border:0;border-radius:5px;font-size:12px;background:transparent}
+.gift-menu-count button[aria-pressed=true]{background:#8a2f5a;color:#fff}
+.gift-menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:12px}
+.gift-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 9px;border-radius:12px;text-align:center;min-width:0}
+.gift-tile.song{border-color:#ffd36e55;background:linear-gradient(160deg,#ffd36e14,#ff7eb614)}
+.gift-tile.not-ready{opacity:.6}
+.gift-tile-art{position:relative;display:grid;place-items:center;width:52px;height:52px;font-size:36px;line-height:1}
+.gift-tile-art img{width:100%;height:100%;object-fit:contain}
+.gift-tile-coins{position:absolute;right:-8px;bottom:-4px;padding:1px 5px;border-radius:999px;background:#ffcb3d;color:#3a2600;font-size:9px;font-weight:800;line-height:1.5}
+.gift-tile strong{font-size:11.5px;font-weight:650;max-width:100%;overflow-wrap:anywhere}
+.gift-tile small{font-size:9.5px;line-height:1.35;color:var(--muted,#9fb2cc);max-width:100%;overflow-wrap:anywhere}
+.gift-tile-goal{margin-top:2px;padding:1px 7px;border-radius:999px;background:#ffd36e26;color:#ffe3a0;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.gift-menu-count button{white-space:nowrap}
+.gift-tile.sending{opacity:.6;cursor:wait}
+.gift-tile.sent{animation:gift-pop .5s ease}
+@keyframes gift-pop{40%{transform:scale(1.08);border-color:#ffd36e}}
+.gift-menu-feedback{min-height:18px;margin:12px 0 0;font-size:11.5px;line-height:1.5;color:#9fe8d3}
+.gift-menu-feedback.error{color:#ffc0b8}
+.gift-menu-note{margin:6px 0 0;font-size:10px;line-height:1.6;color:var(--muted,#8095b2)}
+@media(max-width:560px){.gift-menu{right:14px;bottom:14px}.gift-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.gift-tile.sent{animation:none}}

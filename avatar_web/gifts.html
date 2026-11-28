@@ -1,0 +1,35 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linh · Tương tác quà tặng</title><link rel="stylesheet" href="/simulator.css"><link rel="stylesheet" href="/gifts.css"></head><body>
+<header class="top"><div><span class="eyebrow">LINH · GIFT INTERACTIONS</span><h1>Tương tác theo quà tặng</h1><p>Quà được nhận qua GiftEvent. Bình luận “Đã gửi tặng…” không kích hoạt tương tác quà.</p></div><div class="top-actions"><button id="openActions">Cài đặt hành động VRMA</button><button id="openAvatar">Mở Avatar ↗</button></div></header>
+<div id="feedback" class="feedback" role="status">Đang lấy cài đặt quà…</div>
+<div class="gift-workspace"><main class="panel">
+ <section id="songGifts" class="song-settings" aria-labelledby="songTitle">
+  <div class="heading"><h2 id="songTitle">🎵 Quà bài hát đặc biệt</h2><label class="check"><input id="songEnabled" type="checkbox" checked>Bật quà bài hát</label></div>
+  <p class="hint">4 quà này hiện trên đầu nhân vật ở Sân khấu (hình quà, tên bài hát bên dưới). Khi nhận đúng quà: AI tạm dừng trả lời bình luận, đọc lời cảm ơn, phát MP3 qua cùng loa với giọng AI và lặp động tác VRMA tới hết bài. Mặc định: Rosa 10 xu · Perfume 20 xu · Doughnut 30 xu · Hand Heart 100 xu (khoảng 2.500đ–25.000đ), vừa túi người xem mới mà không rẻ tới mức bị spam. Dừng AI để ngắt bài đang hát.</p>
+  <div id="songFeedback" class="feedback" role="status"></div>
+  <div class="form-grid">
+   <label class="check"><input id="songOverlay" type="checkbox" checked>Hiện 4 quà trên sân khấu</label>
+   <label class="check"><input id="songLip" type="checkbox" checked>Nhép miệng theo nhạc</label>
+   <label>Số bài chờ tối đa (quá thì cảm ơn như quà thường)<input id="songQueue" type="number" min="1" max="10" value="3"></label>
+  </div>
+  <label>Lời cảm ơn trước khi hát (để trống = hát luôn)<textarea id="songIntro" rows="2" maxlength="300"></textarea></label>
+  <p class="hint">Biến: {viewer} người tặng (khi đủ mốc: những người góp quà) · {gift} tên quà khi cảm ơn · {song} tên bài · {count} số lượng · {goal} mốc quà. Mốc &gt; 1: quà cộng dồn từ mọi người, sân khấu hiện “đã nhận/mốc” (ví dụ 0/500); đủ mốc thì hát, phần dư tính cho lần sau. Quà chưa đủ mốc được cảm ơn như quà thường.</p>
+  <p id="songPlaying" class="hint song-playing" aria-live="polite"></p>
+  <div id="songSlots" class="song-slots"></div>
+  <div class="button-row"><button id="songSave" class="primary">Lưu quà bài hát</button><span id="songDirty" class="hint">Chưa có thay đổi</span></div>
+ </section>
+ <div class="heading"><h2>Quy tắc tương tác</h2><label class="check"><input id="enabled" type="checkbox" checked>Bật tương tác quà</label></div>
+ <p class="hint">Chọn theo Gift ID, không dò theo tên trong bình luận. Mỗi combo chỉ xử lý một lần khi kết thúc, dùng tổng số lượng cuối. Quà được ưu tiên trước comment đang chờ; không ngắt câu AI đang nói.</p>
+ <button id="saveTop" class="primary">Lưu toàn bộ tương tác</button>
+ <div id="defaultRule"></div>
+ <div class="heading"><h2>Cấu hình riêng từng quà</h2><button id="addRule">＋ Thêm loại quà</button></div><div id="rules"></div>
+ <div class="button-row sticky-save"><button id="save" class="primary">Lưu toàn bộ tương tác</button><span id="dirty" class="hint">Chưa có thay đổi</span></div>
+</main><aside class="panel gift-side">
+ <h2>Quà đã ghi nhận</h2><p class="hint">Quà xuất hiện từ TikTok hoặc được gửi thử sẽ vào danh sách này. Bấm tên quà để thêm cấu hình riêng; metadata không phải doanh thu quy đổi.</p><div id="catalog"></div>
+ <details open><summary>Gửi quà giả lập để test</summary><p class="hint">Chỉ tạo sự kiện thử trong ứng dụng. Ngắt TikTok thật trước khi thử. Nếu muốn kiểm tra cấu hình mới, bấm Lưu trước.</p>
+ <label>Gift ID<input id="testId" type="number" min="1" max="2147483647" value="1"></label><label>Tên quà<input id="testName" value="Quà thử" maxlength="100"></label><label>Tên người tặng<input id="testViewer" value="Người xem thử" maxlength="60"></label>
+ <div class="form-grid"><label>Số lượng / tổng combo<input id="testCount" type="number" min="1" max="1000" value="1"></label><label>Diamond metadata mỗi quà<input id="testDiamonds" type="number" min="0" max="1000000" value="0"></label></div>
+ <label class="check"><input id="testCombo" type="checkbox">Thử chuỗi combo (1 → N → kết thúc N)</label>
+ <button id="testGift" class="full primary">Gửi quà giả lập</button><button id="testComment" class="full">Thử comment “Đã gửi tặng…”</button><button id="stopTest" class="full danger">Dừng giả lập</button>
+ </details>
+ <h3>Lịch sử sự kiện quà</h3><p id="counts" class="hint"></p><div id="streaks" class="hint"></div><ol id="giftHistory"></ol>
+</aside></div><script type="module" src="/gifts.mjs"></script><script type="module" src="/song-settings.mjs"></script></body></html>

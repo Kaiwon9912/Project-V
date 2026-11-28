@@ -1,0 +1,14 @@
+Model: VRM1_Constraint_Twist_Sample v1.0.1
+Source: https://github.com/pixiv/three-vrm/blob/release/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm
+Copyright (c) 2022 pixiv Inc.
+License: https://vrm.dev/licenses/1.0/
+The embedded VRMC_vrm.meta includes usage permissions and restrictions and remains intact.
+Redistribution and modification redistribution are allowed by the embedded metadata.
+See embedded metadata for full permissions (including prohibited antisocial/hate usage).
+Libraries: three 0.180.0 (MIT), @pixiv/three-vrm 3.5.5 (MIT).
+Their full licenses are included in avatar_web/vendor/three/LICENSE and avatar_web/vendor/three-vrm/LICENSE.
+No upstream example code is copied; this application uses their public loader APIs.
+
+Animation runtime: @pixiv/three-vrm-animation 3.5.5 (MIT); full license at vendor/three-vrm-animation/LICENSE.
+Motion sample: https://github.com/pixiv/three-vrm/blob/release/packages/three-vrm-animation/examples/models/test.vrma
+Source repository: pixiv/three-vrm, MIT, copyright pixiv Inc. No motion assets from BOOTH or third-party paid libraries are bundled.

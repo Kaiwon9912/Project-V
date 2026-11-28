@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Linh • Avatar Studio</title>
+<link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/live-admin.css">
+<link rel="stylesheet" href="/gift-menu.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.webgpu.js","three/webgpu":"/vendor/three/build/three.webgpu.js","three/tsl":"/vendor/three/build/three.tsl.js","three/addons/":"/vendor/three/examples/jsm/","@pixiv/three-vrm-animation":"/vendor/three-vrm-animation/lib/three-vrm-animation.module.js","@pixiv/three-vrm":"/vendor/three-vrm/lib/three-vrm.module.js","@pixiv/three-vrm/nodes":"/vendor/three-vrm/lib/nodes/index.module.js"}}</script>
+</head>
+<body>
+<header class="studio-header chrome" id="studioHeader">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">l</span><h1>linh<span>AVATAR STUDIO</span></h1></div>
+  <p>Một không gian riêng cho cuộc trò chuyện của bạn.</p>
+</header>
+<nav class="quick-tools chrome" aria-label="Điều khiển trình xem">
+  <button id="capture" class="icon-button" title="Lưu ảnh nhân vật" aria-label="Lưu ảnh nhân vật"><span aria-hidden="true">▣</span></button>
+  <button id="fullscreen" class="icon-button" title="Toàn màn hình · F" aria-label="Bật toàn màn hình"><span aria-hidden="true">⛶</span></button>
+  <button id="focusMode" class="icon-button" title="Chỉ hiện nhân vật · H" aria-label="Chỉ hiện nhân vật" aria-pressed="false"><span aria-hidden="true">◉</span></button>
+  <div class="studio-tabs" role="group" aria-label="Màn hình Avatar Studio">
+    <button id="avatarTab" type="button" aria-pressed="true">Avatar</button>
+    <button id="toggleMenu" type="button" aria-controls="controlPanel" aria-expanded="false" aria-pressed="false">Cài đặt</button>
+  </div>
+</nav>
+<button id="showUI" class="focus-handle" title="Hiện điều khiển · H / Esc" aria-label="Hiện lại điều khiển">☷ <span>Hiện điều khiển</span><kbd>Esc</kbd></button>
+<div id="empty" class="empty-state"><span class="empty-icon" aria-hidden="true">◇</span><strong>Thả nhân vật vào không gian này</strong><span>Chọn hoặc kéo thả tệp VRM 0.x / 1.0</span><small>Tệp nhúng texture · tối đa 100 MB · lưu trên máy</small></div>
+<aside id="speechComment" class="speech-comment" aria-label="Bình luận đang được trả lời" aria-hidden="true"></aside>
+<aside id="controlPanel" class="control-panel chrome" aria-label="Cài đặt nhân vật">
+ <div class="panel-heading"><div><span class="eyebrow">KHÔNG GIAN CỦA BẠN</span><h2>Nhân vật & chuyển động</h2></div><span id="backend" class="badge">Đang khởi tạo</span></div>
+ <div class="appearance-control"><label for="themeSelect">Giao diện</label><select id="themeSelect"><option value="light">Sáng rõ</option><option value="warm">Sáng dịu</option><option value="dark">Đêm</option><option value="contrast">Tương phản cao</option></select></div><details class="panel-section" open><summary><span><span class="section-icon">◇</span> Nhân vật</span><span class="chevron">⌄</span></summary><div class="section-body">
+  <label class="pick primary" for="file"><span aria-hidden="true">＋</span> Chọn nhân vật .vrm</label><input id="file" type="file" accept=".vrm" hidden>
+  <p id="modelName" class="file-info">Chưa có model</p>
+  <label>Vị trí bình luận đang trả lời
+   <select id="speechCommentPosition"><option value="left">Bên trái</option><option value="right">Bên phải</option><option value="bottom">Bên dưới</option></select>
+  </label>
+  <label class="field-label">Góc nhìn</label><div class="segmented" role="group" aria-label="Góc nhìn nhanh"><button id="cameraFull" class="selected" aria-pressed="true">Toàn thân</button><button id="cameraPortrait" aria-pressed="false">Cận cảnh</button><button id="reset" title="Đặt lại góc nhìn">Đặt lại</button></div>
+  <div class="inline-options"><label><input type="checkbox" id="grid" checked> Hiện sàn</label><label><input type="checkbox" id="idle" checked> Thở & chớp mắt</label></div>
+ </div></details>
+ <details class="panel-section" open><summary><span><span class="section-icon">↝</span> Chuyển động</span><span class="chevron">⌄</span></summary><div class="section-body">
+  <label class="toggle-row"><span>Phát chuyển động VRMA</span><input id="motion" type="checkbox" checked></label>
+  <label>Tốc độ chuyển động<input id="motionSpeed" type="range" min="0.2" max="2" step=".1" value="1"></label>
+  <div class="subcard"><span class="small-label">ĐUNG ĐƯA KHI NÓI</span>
+   <label class="toggle-row"><span>Đung đưa người khi nói</span><input id="sway" type="checkbox" checked></label>
+   <label>Cường độ<input id="swayStrength" type="range" min="0" max="2" step=".05" value="1"></label>
+   <label>Nhịp<input id="swaySpeed" type="range" min="0.5" max="2" step=".05" value="1"></label>
+   <label>Đung đưa lúc nghỉ<input id="swayIdle" type="range" min="0" max="1" step=".05" value="0.3"></label>
+   <p id="swayValues" class="hint" aria-live="polite"></p>
+   <p class="hint">Thân nghiêng qua lại, đầu gật theo giọng ở những câu không có động tác. Tự tắt khi động tác VRMA hay idle đang chạy, rồi quay lại. Tôn trọng chế độ giảm chuyển động.</p>
+  </div>
+  <div class="subcard"><span class="small-label">TRẠNG THÁI NỀN</span><p class="hint" id="restInfo">Thả lỏng mặc định (không dùng VRMA)</p><label class="pick" for="restClip">Chọn VRMA / FBX thả lỏng</label><input id="restClip" type="file" accept=".vrma,.fbx" hidden><button id="clearRest" class="quiet">Bỏ VRMA · dùng dáng mặc định</button></div>
+  <p class="hint">Mỗi idle chạy một lần, rồi thả lỏng và chờ đủ khoảng nghỉ.</p>
+  <label class="pick" for="idleClip">＋ Thêm nhiều idle VRMA / FBX</label><input id="idleClip" type="file" accept=".vrma,.fbx" multiple hidden>
+  <select id="idleList" size="3" aria-label="Danh sách idle"></select><button id="removeIdle" class="quiet">Xóa idle đã chọn</button>
+  <label class="number-row"><span>Khoảng nghỉ giữa hai idle <small>giây</small></span><input id="idleInterval" type="number" min="1" max="600" value="10"></label>
+  <label class="pick" for="talkClip">Chọn VRMA / FBX lúc nói</label><input id="talkClip" type="file" accept=".vrma,.fbx" hidden><p id="motionInfo" class="hint">Mặc định thả lỏng; idle riêng chạy một lần sau khoảng nghỉ.</p>
+  <button id="actionSettings">Hành động AI → VRMA <span aria-hidden="true">↗</span></button><p id="actionStatus" class="hint">Hành động theo phản hồi AI</p><label class="pick" for="fbxConvert">Chuyển FBX Mixamo → VRMA cho hành động</label><input id="fbxConvert" type="file" accept=".fbx" multiple hidden><p id="fbxConvertInfo" class="hint" role="status" aria-live="polite">Nhận FBX tải từ Mixamo (With/Without Skin). Ô idle, thả lỏng, lúc nói nhận FBX trực tiếp.</p>
+ </div></details>
+ <details class="panel-section" open><summary><span><span class="section-icon">≋</span> Giọng nói & khẩu hình</span><span class="chevron">⌄</span></summary><div class="section-body">
+  <div class="emotion-line"><span>Biểu cảm do AI chọn</span><strong id="emotionText">Neutral</strong></div>
+  <label>Độ mở miệng<input id="gain" type="range" min="1" max="12" step=".1" value="5"></label>
+  <label>Độ phản ứng<input id="lipSmoothing" type="range" min="5" max="60" value="25"></label>
+  <div class="two-columns"><label>Trễ bổ sung <small>ms</small><input id="lipDelay" type="number" min="0" max="500" value="0"></label><label>Ngưỡng đóng miệng<input id="lipGate" type="number" min="0" max="0.1" step="0.001" value="0.003"></label></div>
+  <p class="hint">Khẩu hình theo âm lượng, chưa khớp từng âm vị. Giọng nói vẫn phát từ ứng dụng.</p>
+ </div></details>
+ <details class="panel-section" open><summary><span><span class="section-icon">▶</span> LIVE</span><span class="chevron">⌄</span></summary><div class="section-body">
+  <p class="hint">Kết nối TikTok, điều phối, cài đặt tương tác và trò chơi nằm ở <strong>Phòng điều khiển</strong>. Trang này chỉ chỉnh nhân vật.</p>
+  <div class="live-buttons"><button id="openControl" class="primary">Phòng điều khiển ↗</button><button id="openStage">Sân khấu ↗</button></div>
+  <p id="liveStatus" class="hint" role="status">Chưa kết nối TikTok LIVE</p>
+ </div></details>
+ <footer class="stage-footer chrome"><div class="connection-state"><span id="connectionDot" class="status-dot"></span><span id="status">Đang kết nối ứng dụng…</span></div><button id="stop" class="stop-button"><span aria-hidden="true">■</span> Dừng AI</button></footer>
+ <div class="panel-footer"><button id="saveAnimation" class="primary">Lưu cài đặt animation</button><p id="animationFeedback" class="hint feedback" role="status" aria-live="polite"></p><div id="error" role="alert"></div><a class="credit" href="https://github.com/pixiv/three-vrm" target="_blank" rel="noopener">THREE-VRM <span>· chạy local trên máy bạn</span></a></div>
+</aside>
+<section id="liveOverlay" class="live-overlay" aria-label="Bình luận TikTok LIVE" hidden>
+ <header><strong id="liveSource">TikTok LIVE</strong><span id="liveQueue"></span></header>
+ <p class="live-disclosure">AI VTuber</p>
+ <p id="liveEmpty" class="hint">Đang chờ bình luận mới…</p>
+ <div id="giftNotice" class="gift-notice" hidden role="status"></div>
+ <ol id="liveComments" aria-label="Bình luận gần đây"></ol>
+</section>
+
+<div class="stage-hints chrome"><span>Kéo để xoay</span><span>Cuộn để thu phóng</span><span><kbd>H</kbd> Ẩn giao diện</span></div>
+<div id="loadingOverlay" class="loading-overlay" role="status" aria-live="polite"><div class="loader-orbit" aria-hidden="true"><i></i><span>l</span></div><span class="eyebrow">LINH AVATAR STUDIO</span><h2 id="loadingTitle">Đang mở không gian của bạn</h2><p id="loadingMessage">Khởi tạo trình xem 3D…</p><div class="load-track"><span id="loadingProgress"></span></div><small>Model và chuyển động được xử lý trên máy của bạn.</small><button id="retryViewer" hidden>Thử mở lại trình xem</button></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/app.mjs"></script>
+<script type="module" src="/live.mjs"></script>
+<script type="module" src="/gift-menu.mjs"></script>
+</body></html>

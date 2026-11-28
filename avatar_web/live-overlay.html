@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overlay AI VTuber</title>
+<link rel="stylesheet" href="/live-overlay.css">
+<link rel="stylesheet" href="/song-strip.css">
+<link rel="stylesheet" href="/leaderboard.css">
+<script type="module" src="/live-overlay.mjs"></script>
+</head>
+<body>
+<div class="disclosure">AI VTuber</div>
+<section id="overlayGame" aria-label="Trò chơi 2048" hidden>
+ <header><strong>2048</strong><span id="overlayScore"></span></header>
+ <div id="overlayBoard" class="board" role="group" aria-label="Bàn 2048"></div>
+ <p id="overlayVote" hidden></p>
+</section>
+<p id="overlaySubtitle" role="status" hidden></p>
+</body>
+</html>

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {IdleCycle} from './avatar_web/idle-cycle.mjs';
+const cycle=new IdleCycle(2,.5);
+assert.equal(cycle.update(2,false,['a','b']),null);
+assert.equal(cycle.update(2.5,false,['a','b'],false,()=>0),'a');
+assert.equal(cycle.update(100,false,['a','b']),'a','Never interrupt a running idle to start another');
+assert.equal(cycle.update(101,false,['a','b'],true),null);
+assert.equal(cycle.update(103.4,false,['a','b']),null,'Full rest plus blend is mandatory');
+assert.equal(cycle.update(103.5,false,['a','b'],false,()=>0),'b');
+assert.equal(cycle.update(104,true,['a','b']),null,'Speech interrupts idle into rest');
+assert.equal(cycle.update(106,false,['a','b']),null);
+assert.equal(cycle.update(106.5,false,[]),null,'No library means relaxed baseline');
+const single=new IdleCycle(1,0);
+assert.equal(single.update(1,false,['a']),'a');
+assert.equal(single.update(2,false,['a'],true),null);
+assert.equal(single.update(2.9,false,['a']),null);
+assert.equal(single.update(3,false,['a']),'a');
+console.log('Idle one-shot/rest timing, busy interruption, empty and single library checks passed');

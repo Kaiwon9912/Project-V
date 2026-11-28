@@ -1,0 +1,6 @@
+{"schema_version":1,"event_id":"a1","source":"tiktok","type":"comment","received_at_ms":1793916000000,"session_id":"S","actor_id":"A","display_name":"An","text":"Miu đang nói game kinh dị gì?"}
+{"schema_version":1,"event_id":"b1","source":"tiktok","type":"comment","received_at_ms":1793916001200,"session_id":"S","actor_id":"B","display_name":"Bình","text":"Game đó có jump scare không?"}
+{"schema_version":1,"event_id":"g1","source":"tiktok","type":"gift","received_at_ms":1793916001600,"session_id":"S","actor_id":"C","display_name":"Chi","payload":{"gift_id":"rose","repeat_count":1,"streaking":true}}
+{"schema_version":1,"event_id":"g2","source":"tiktok","type":"gift","received_at_ms":1793916002000,"session_id":"S","actor_id":"C","display_name":"Chi","payload":{"gift_id":"rose","repeat_count":2,"streaking":true}}
+{"schema_version":1,"event_id":"g3","source":"tiktok","type":"gift","received_at_ms":1793916002400,"session_id":"S","actor_id":"C","display_name":"Chi","payload":{"gift_id":"rose","repeat_count":3,"streaking":false,"repeat_end":1,"streak_key":"k1"}}
+{"schema_version":1,"event_id":"a2","source":"tiktok","type":"comment","received_at_ms":1793916006000,"session_id":"S","actor_id":"A","display_name":"An","text":"Thế có chơi thử không Miu?"}

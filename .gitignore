@@ -1,0 +1,22 @@
+# Local secrets written by `elevenlabs onboard`
+/.env.local
+/data/live-director.sqlite3*
+/data/vts-token.dpapi
+/data/live-2048.json
+
+/models/
+/backup/
+/env/
+__pycache__/
+/tmp*/
+/response.mp3
+/data/*.sqlite3*
+
+# M12: track log exports hold viewer comments
+/data/exports/
+
+# Runtime data, personal settings, browser profiles and downloadable assets
+/data/
+/avatar_web/vendor/
+/avatar_web/models/sample.vrm
+.env*

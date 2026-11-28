@@ -1,0 +1,61 @@
+.live-admin-card {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px;
+}
+.live-admin-card summary { padding: 5px 0; }
+.live-admin .live-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.live-admin .live-buttons button { flex: 1 1 auto; }
+.live-admin input:not([type]) {
+  min-width: 0;
+  width: 100%;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px;
+}
+#liveTopicForm .live-buttons { flex-wrap: nowrap; }
+#liveTopicForm button { white-space: nowrap; }
+.live-admin a {
+  color: var(--accent);
+  display: inline-block;
+  margin-top: 8px;
+}
+.live-admin-log {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  max-height: 15rem;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+.live-admin-log li {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+.live-admin-log p { margin: 4px 0; }
+.live-admin-log button { margin-top: 4px; }
+.game-admin-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.game-admin-board[hidden] { display: none; }
+.game-admin-board span {
+  background: #64758a29;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  min-height: 26px;
+  font-variant-numeric: tabular-nums;
+}
+.live-disclosure {
+  color: inherit;
+  margin: 4px 0 6px;
+  opacity: .8;
+  font-size: .85em;
+  font-weight: 600;
+}
